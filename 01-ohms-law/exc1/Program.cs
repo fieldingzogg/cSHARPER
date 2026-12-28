@@ -1,4 +1,6 @@
 ﻿
+using OhmsLaw.Core;
+
 namespace exc1
 {
 
@@ -13,11 +15,7 @@ namespace exc1
         const string moreprompt = ("More data to process? (y/n): ");
 
 
-        //enum-switch
-        public enum Unit { V, I, R };
-
-        // one finished calculation, kept for the summary sheet
-        public record struct Calculation(int Number, Unit SolvedFor, double V, double I, double R);
+        // Unit and Calculation now live in the OhmsLaw.Core engine library
 
 
         //should store a double recieved from user. use smart chekcing 
@@ -79,9 +77,6 @@ namespace exc1
 
 
 
-        //should return a Unit V, I or R, of int. feeds into switch
-
-
         public static void Main(string[] args)
         {
             double V;
@@ -104,74 +99,68 @@ namespace exc1
                 {
                     case Unit.V:
                     {
-                            while (!ReadDouble(iprompt, out I))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-                      
-                            while (!ReadDouble(rprompt, out R))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-                        
-                            double answer = I * R; 
-                        
-                            Console.WriteLine($"Your result in Volts is {answer} V");
-                            sheet.Add(new Calculation(sheet.Count + 1, Unit.V, answer, I, R));
-                        
-                            break;
+                        while (!ReadDouble(iprompt, out I))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+                        while (!ReadDouble(rprompt, out R))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        OhmsLawSolver.TrySolve(Unit.V, 0, I, R, out Calculation calc);
+
+                        Console.WriteLine($"Your result in Volts is {calc.V} V");
+                        sheet.Add(calc with { Number = sheet.Count + 1 });
+
+                        break;
                     }
-                
+
                     case Unit.I:
                     {
-                           while(! ReadDouble(vprompt, out V))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-                            while (!ReadDouble(rprompt, out R))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-
-                            if (R == 0)
-                            {
-                                Console.WriteLine("Resistance can't be 0 when solving for current. Skipping this calculation.");
-                                break;
-                            }
-
-                            double answer = V / R;
-
-                            Console.WriteLine($" your result in ampers is :{answer} A");
-                            sheet.Add(new Calculation(sheet.Count + 1, Unit.I, V, answer, R));
-                        
-                            break; 
-
-                    }
-                
-                    case Unit.R:
+                        while (!ReadDouble(vprompt, out V))
                         {
-                            while(!ReadDouble(vprompt, out V))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-                            while (!ReadDouble(iprompt, out I))
-                            {
-                                Console.WriteLine("Not a number, try again.");
-                            }
-
-                            if (I == 0)
-                            {
-                                Console.WriteLine("Current can't be 0 when solving for resistance. Skipping this calculation.");
-                                break;
-                            }
-
-                            double answer = V / I;
-                        
-                            Console.WriteLine($"Your result in Ohms is: {answer}");
-                            sheet.Add(new Calculation(sheet.Count + 1, Unit.R, V, I, answer));
-                        
-                            break; 
+                            Console.WriteLine("Not a number, try again.");
                         }
+                        while (!ReadDouble(rprompt, out R))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (!OhmsLawSolver.TrySolve(Unit.I, V, 0, R, out Calculation calc))
+                        {
+                            Console.WriteLine("Resistance can't be 0 when solving for current. Skipping this calculation.");
+                            break;
+                        }
+
+                        Console.WriteLine($" your result in ampers is :{calc.I} A");
+                        sheet.Add(calc with { Number = sheet.Count + 1 });
+
+                        break;
+                    }
+
+                    case Unit.R:
+                    {
+                        while (!ReadDouble(vprompt, out V))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+                        while (!ReadDouble(iprompt, out I))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (!OhmsLawSolver.TrySolve(Unit.R, V, I, 0, out Calculation calc))
+                        {
+                            Console.WriteLine("Current can't be 0 when solving for resistance. Skipping this calculation.");
+                            break;
+                        }
+
+                        Console.WriteLine($"Your result in Ohms is: {calc.R}");
+                        sheet.Add(calc with { Number = sheet.Count + 1 });
+
+                        break;
+                    }
                 }
 
                 while (!ReadYesNo(moreprompt, out more))
@@ -188,4 +177,3 @@ namespace exc1
         }
     }
 }
-    

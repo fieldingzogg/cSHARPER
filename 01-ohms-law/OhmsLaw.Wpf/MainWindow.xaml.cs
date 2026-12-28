@@ -49,6 +49,12 @@ namespace OhmsLaw.Wpf
 
             FirstLabel.Text = InputLabel(firstUnit);
             SecondLabel.Text = InputLabel(secondUnit);
+
+            // the old numbers belong to the old labels, so start fresh; the sheet stays
+            FirstInput.Clear();
+            SecondInput.Clear();
+            ResultText.Text = "";
+            StatusText.Text = "READY";
         }
 
 

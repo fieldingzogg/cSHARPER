@@ -3,6 +3,7 @@
     <Project Path="01-ohms-law/exc1/exc1.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Core/OhmsLaw.Core.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Wpf/OhmsLaw.Wpf.csproj" />
+    <Project Path="01-ohms-law/OhmsLaw.UiTests/OhmsLaw.UiTests.csproj" />
   </Folder>
   <Folder Name="/02-double-dicer/">
     <Project Path="02-double-dicer/sharpdicer/sharpdicer.csproj" />

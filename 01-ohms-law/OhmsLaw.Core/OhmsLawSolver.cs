@@ -4,7 +4,16 @@ namespace OhmsLaw.Core
     public enum Unit { V, I, R }
 
     // one finished calculation
-    public record struct Calculation(int Number, Unit SolvedFor, double V, double I, double R);
+    public record struct Calculation(int Number, Unit SolvedFor, double V, double I, double R)
+    {
+        // which formula was used, e.g. "V = I * R"
+        public string Operation => SolvedFor switch
+        {
+            Unit.V => "V = I * R",
+            Unit.I => "I = V / R",
+            _      => "R = V / I"
+        };
+    }
 
     // The Ohm's law engine: pure math, no Console.
     // The console app uses it today; a WPF window will use the same code later.

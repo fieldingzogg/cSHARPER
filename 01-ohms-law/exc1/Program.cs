@@ -15,7 +15,7 @@ namespace exc1
         const string moreprompt = ("More data to process? (y/n): ");
 
 
-        // Unit and Calculation now live in the OhmsLaw.Core engine library
+        // Unit, Calculation, OhmsLawSolver and CalculationSheet live in the OhmsLaw.Core engine library
 
 
         //should store a double recieved from user. use smart chekcing 
@@ -53,21 +53,14 @@ namespace exc1
         }
 
 
-        public static void PrintSheet(List<Calculation> sheet)
+        public static void PrintSheet(CalculationSheet sheet)
         {
             Console.WriteLine();
             Console.WriteLine("=== Calculation sheet ===");
 
-            foreach (Calculation calc in sheet)
+            foreach (Calculation calc in sheet.Calculations)
             {
-                string operation = calc.SolvedFor switch
-                {
-                    Unit.V => "V = I * R",
-                    Unit.I => "I = V / R",
-                    _      => "R = V / I"
-                };
-
-                Console.WriteLine($"Calc {calc.Number}: {operation}");
+                Console.WriteLine($"Calc {calc.Number}: {calc.Operation}");
                 Console.WriteLine($"    V = {calc.V} V");
                 Console.WriteLine($"    I = {calc.I} A");
                 Console.WriteLine($"    R = {calc.R} ohms");
@@ -85,7 +78,7 @@ namespace exc1
 
             Unit selection;
             bool more;
-            List<Calculation> sheet = new List<Calculation>();
+            CalculationSheet sheet = new CalculationSheet();
 
 
             do
@@ -111,7 +104,7 @@ namespace exc1
                         OhmsLawSolver.TrySolve(Unit.V, 0, I, R, out Calculation calc);
 
                         Console.WriteLine($"Your result in Volts is {calc.V} V");
-                        sheet.Add(calc with { Number = sheet.Count + 1 });
+                        sheet.Add(calc);
 
                         break;
                     }
@@ -134,7 +127,7 @@ namespace exc1
                         }
 
                         Console.WriteLine($" your result in ampers is :{calc.I} A");
-                        sheet.Add(calc with { Number = sheet.Count + 1 });
+                        sheet.Add(calc);
 
                         break;
                     }
@@ -157,7 +150,7 @@ namespace exc1
                         }
 
                         Console.WriteLine($"Your result in Ohms is: {calc.R}");
-                        sheet.Add(calc with { Number = sheet.Count + 1 });
+                        sheet.Add(calc);
 
                         break;
                     }

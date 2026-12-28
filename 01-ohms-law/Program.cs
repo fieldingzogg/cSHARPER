@@ -89,6 +89,12 @@ namespace exc1
                             Console.WriteLine("Not a number, try again.");
                         }
 
+                        if (R == 0)
+                        {
+                            Console.WriteLine("Resistance can't be 0 when solving for current.");
+                            return;
+                        }
+
                         double answer = V / R;
 
                         Console.WriteLine($" your result in ampers is :{answer} A");
@@ -106,6 +112,12 @@ namespace exc1
                         while (!ReadDouble(iprompt, out I))
                         {
                             Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (I == 0)
+                        {
+                            Console.WriteLine("Current can't be 0 when solving for resistance.");
+                            return;
                         }
 
                         double answer = V / I;

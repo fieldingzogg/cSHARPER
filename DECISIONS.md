@@ -18,6 +18,14 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-004 | C4 | 01-ohms-law | How does TrySolve report *why* it failed? | (a) add `out SolveError` · (b) console checks the result itself | **(a) add out SolveError** | Fielding |
 | 2026-12-28 | CS-004 | C5 | 01-ohms-law | Which negative values are allowed? | (a) reject negative R only · (b) allow everything · (c) reject all negatives | **(a) reject negative R only** | Fielding |
 | 2026-12-28 | CS-004 | C6 | 01-ohms-law | Add stress.ps1 to the repo? | (a) yes, in 01-ohms-law/tests/ · (b) no | **(a) yes** | Fielding |
+| 2026-12-28 | CS-005 | C1 | 01-ohms-law | What does the WPF app do? | (a) a windowed Ohm's law front end using `OhmsLaw.Core` · other options were in chat | **(a) windowed Ohm's law front end** | Fielding |
+| 2026-12-28 | CS-005 | C3 | 01-ohms-law | Window layout | (a) normal form: radio buttons, two input boxes, SOLVE, result line, sheet below · other options were in chat | **(a) normal form** | Fielding |
+| 2026-12-28 | CS-005 | C4 | 01-ohms-law | Where does the window's logic go? | (a) code-behind · other options were in chat | **(a) code-behind** (MVVM later) | Fielding |
+| 2026-12-28 | CS-005 | C6 | 01-ohms-law | How far to take the terminal look? | (a) flat: bright green on near-black, Consolas, no glow · other options were in chat | **(a) flat** (standard Windows title bar kept) | Fielding |
+| 2026-12-28 | CS-005 | C7 | 01-ohms-law | How are errors shown? | (a) status line, skip that calc · other options were in chat | **(a) status line, skip that calc** | Fielding |
+| 2026-12-28 | CS-005 | C8 | 01-ohms-law | Add AutomationIds now? | (a) yes, on every control · other options were in chat | **(a) yes, on every control** | Fielding |
+| 2026-12-28 | CS-005 | C10 | 01-ohms-law | When does the window's sheet show calculations? (the console keeps CS-002 C5) | (a) from the first calc · (b) only with 2+ calcs | **(a) from the first calc** | Fielding |
+| 2026-12-28 | CS-005 | C11 | 01-ohms-law | When do the input boxes clear? | (a) keep after SOLVE, clear when V/I/R is switched · (b) clear after every SOLVE · (c) never | **(a) keep after SOLVE, clear on V/I/R switch** | Fielding |
 
 ## Approved fixes (🐛)
 
@@ -36,3 +44,6 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-002 | C1 | 01-ohms-law | Keep calculating until the user says no | #2 | Fielding |
 | 2026-12-28 | CS-002 | C2 | 01-ohms-law | Record each calculation (`Calculation` record struct in a `List`) | #2 | Fielding |
 | 2026-12-28 | CS-002 | C3 | 01-ohms-law | Calculation sheet with operation and V, I, R per calc | #2 | Fielding |
+| 2026-12-28 | CS-005 | C2 | 01-ohms-law | New `OhmsLaw.Wpf` project using `OhmsLaw.Core` | #8 | Fielding |
+| 2026-12-28 | CS-005 | C5 | 01-ohms-law | Terminal theme: one set of styles in `App.xaml` | #8 | Fielding |
+| 2026-12-28 | CS-005 | C9 | 01-ohms-law | README row and how to run the WPF app | #8 | Fielding |

@@ -6,10 +6,10 @@ namespace exc1
     {
 
         // constants 
-        const string uniprompt = ("Enter Variable to solve for:   (V/I/R)");
-        const string vprompt = ("Enter Voltage in Volts");
-        const string iprompt = ("Enter Current in Amperes");
-        const string rprompt = ("Enter Resistance in Ohms");
+        const string uniprompt = ("Enter Variable to solve for (V/I/R): ");
+        const string vprompt = ("Enter Voltage in Volts: ");
+        const string iprompt = ("Enter Current in Amperes: ");
+        const string rprompt = ("Enter Resistance in Ohms: ");
 
 
         //enum-switch
@@ -19,33 +19,22 @@ namespace exc1
         //should store a double recieved from user. use smart chekcing 
         public static bool ReadDouble(string prompt, out double value)
         {
-            value = 0;
-            bool ok = false;
-
-            Console.WriteLine(prompt);
+            Console.Write(prompt);
 
             string? textdouble = Console.ReadLine();
 
-            ok = double.TryParse(textdouble, out value);
-
-            if (ok) { return true; }
-            else { return false; }
+            return double.TryParse(textdouble, out value);
         }
 
 
         public static bool ReadUnit(string prompt, out Unit selected)
         {
-            bool ok = false;
-            selected = 0;
-
-            Console.WriteLine(prompt);
+            Console.Write(prompt);
 
             string? unit = Console.ReadLine();
 
-            ok = Enum.TryParse(unit, out selected);
-
-            if (ok) { return true; }
-            else return false;
+            return Enum.TryParse(unit, true, out selected)
+                   && Enum.IsDefined(selected);
         }
 
 
@@ -65,7 +54,7 @@ namespace exc1
 
             while (!ReadUnit(uniprompt, out selection))
             {
-                ReadUnit(uniprompt, out selection);
+                Console.WriteLine("Invalid choice, try again.");
             }
 
             switch (selection)
@@ -74,12 +63,12 @@ namespace exc1
                 {
                         while (!ReadDouble(iprompt, out I))
                         {
-                            ReadDouble(iprompt, out I);
+                            Console.WriteLine("Not a number, try again.");
                         }
                       
                         while (!ReadDouble(rprompt, out R))
                         {
-                            ReadDouble(rprompt, out R);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         
                         double answer = I * R; 
@@ -93,11 +82,17 @@ namespace exc1
                 {
                        while(! ReadDouble(vprompt, out V))
                         {
-                            ReadDouble(vprompt, out V);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         while (!ReadDouble(rprompt, out R))
                         {
-                            ReadDouble(rprompt, out R);
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (R == 0)
+                        {
+                            Console.WriteLine("Resistance can't be 0 when solving for current.");
+                            return;
                         }
 
                         double answer = V / R;
@@ -112,11 +107,17 @@ namespace exc1
                     {
                         while(!ReadDouble(vprompt, out V))
                         {
-                            ReadDouble(vprompt, out V);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         while (!ReadDouble(iprompt, out I))
                         {
-                            ReadDouble(iprompt, out I);
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (I == 0)
+                        {
+                            Console.WriteLine("Current can't be 0 when solving for resistance.");
+                            return;
                         }
 
                         double answer = V / I;

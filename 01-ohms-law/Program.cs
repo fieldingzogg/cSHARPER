@@ -55,6 +55,28 @@ namespace exc1
         }
 
 
+        public static void PrintSheet(List<Calculation> sheet)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Calculation sheet ===");
+
+            foreach (Calculation calc in sheet)
+            {
+                string operation = calc.SolvedFor switch
+                {
+                    Unit.V => "V = I * R",
+                    Unit.I => "I = V / R",
+                    _      => "R = V / I"
+                };
+
+                Console.WriteLine($"Calc {calc.Number}: {operation}");
+                Console.WriteLine($"    V = {calc.V} V");
+                Console.WriteLine($"    I = {calc.I} A");
+                Console.WriteLine($"    R = {calc.R} ohms");
+            }
+        }
+
+
 
 
         //should return a Unit V, I or R, of int. feeds into switch
@@ -157,6 +179,11 @@ namespace exc1
                     Console.WriteLine("Please answer y or n.");
                 }
             } while (more);
+
+            if (sheet.Count >= 2)
+            {
+                PrintSheet(sheet);
+            }
 
         }
     }

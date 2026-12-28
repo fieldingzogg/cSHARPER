@@ -64,83 +64,92 @@ namespace exc1
             double R;
 
             Unit selection;
+            bool more;
 
 
-            while (!ReadUnit(uniprompt, out selection))
+            do
             {
-                Console.WriteLine("Invalid choice, try again.");
-            }
-
-            switch (selection)
-            {
-                case Unit.V:
+                while (!ReadUnit(uniprompt, out selection))
                 {
-                        while (!ReadDouble(iprompt, out I))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-                      
-                        while (!ReadDouble(rprompt, out R))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-                        
-                        double answer = I * R; 
-                        
-                        Console.WriteLine($"Your result in Volts is {answer} V");
-                        
-                        return;
+                    Console.WriteLine("Invalid choice, try again.");
                 }
-                
-                case Unit.I:
+
+                switch (selection)
                 {
-                       while(! ReadDouble(vprompt, out V))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-                        while (!ReadDouble(rprompt, out R))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-
-                        if (R == 0)
-                        {
-                            Console.WriteLine("Resistance can't be 0 when solving for current.");
-                            return;
-                        }
-
-                        double answer = V / R;
-
-                        Console.WriteLine($" your result in ampers is :{answer} A");
-                        
-                        return; 
-
-                }
-                
-                case Unit.R:
+                    case Unit.V:
                     {
-                        while(!ReadDouble(vprompt, out V))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-                        while (!ReadDouble(iprompt, out I))
-                        {
-                            Console.WriteLine("Not a number, try again.");
-                        }
-
-                        if (I == 0)
-                        {
-                            Console.WriteLine("Current can't be 0 when solving for resistance.");
-                            return;
-                        }
-
-                        double answer = V / I;
+                            while (!ReadDouble(iprompt, out I))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
+                      
+                            while (!ReadDouble(rprompt, out R))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
                         
-                        Console.WriteLine($"Your result in Ohms is: {answer}");
+                            double answer = I * R; 
                         
-                        return; 
+                            Console.WriteLine($"Your result in Volts is {answer} V");
+                        
+                            break;
                     }
-            }
+                
+                    case Unit.I:
+                    {
+                           while(! ReadDouble(vprompt, out V))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
+                            while (!ReadDouble(rprompt, out R))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
+
+                            if (R == 0)
+                            {
+                                Console.WriteLine("Resistance can't be 0 when solving for current.");
+                                return;
+                            }
+
+                            double answer = V / R;
+
+                            Console.WriteLine($" your result in ampers is :{answer} A");
+                        
+                            break; 
+
+                    }
+                
+                    case Unit.R:
+                        {
+                            while(!ReadDouble(vprompt, out V))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
+                            while (!ReadDouble(iprompt, out I))
+                            {
+                                Console.WriteLine("Not a number, try again.");
+                            }
+
+                            if (I == 0)
+                            {
+                                Console.WriteLine("Current can't be 0 when solving for resistance.");
+                                return;
+                            }
+
+                            double answer = V / I;
+                        
+                            Console.WriteLine($"Your result in Ohms is: {answer}");
+                        
+                            break; 
+                        }
+                }
+
+                while (!ReadYesNo(moreprompt, out more))
+                {
+                    Console.WriteLine("Please answer y or n.");
+                }
+            } while (more);
 
         }
     }

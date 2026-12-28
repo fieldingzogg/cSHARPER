@@ -42,7 +42,8 @@ namespace exc1
 
             string? unit = Console.ReadLine();
 
-            ok = Enum.TryParse(unit, out selected);
+            ok = Enum.TryParse(unit, true, out selected)
+                 && Enum.IsDefined(selected);
 
             if (ok) { return true; }
             else return false;

@@ -22,3 +22,4 @@
 - [ ] DECISIONS.md matches what I chose
 - [ ] Builds with no errors
 - [ ] Test steps pass
+- [ ] The program's tests are all green (e.g. `tests/stress.ps1`), if it has any

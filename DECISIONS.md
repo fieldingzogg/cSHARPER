@@ -14,6 +14,10 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-003 | C2 | 01-ohms-law | Engine API | (a) one `TrySolve(Unit, v, i, r, out Calculation)` · (b) three Calc methods | **(a) one TrySolve method** | Fielding |
 | 2026-12-28 | CS-003 | C3 | 01-ohms-law | Who holds the sheet? | (a) engine `CalculationSheet` class · (b) each front end | **(a) engine CalculationSheet class** | Fielding |
 | 2026-12-28 | CS-003 | C4 | 01-ohms-law | When to start CS-003 | (a) now, stacked on CS-002 · (b) after PR #3 is merged | **(b) after PR #3 is merged** | Fielding |
+| 2026-12-28 | CS-004 | C2 | 01-ohms-law | What happens when input ends mid-session? | (a) stop, then print the sheet · (b) stop immediately | **(a) stop, then print the sheet** | Fielding |
+| 2026-12-28 | CS-004 | C4 | 01-ohms-law | How does TrySolve report *why* it failed? | (a) add `out SolveError` · (b) console checks the result itself | **(a) add out SolveError** | Fielding |
+| 2026-12-28 | CS-004 | C5 | 01-ohms-law | Which negative values are allowed? | (a) reject negative R only · (b) allow everything · (c) reject all negatives | **(a) reject negative R only** | Fielding |
+| 2026-12-28 | CS-004 | C6 | 01-ohms-law | Add stress.ps1 to the repo? | (a) yes, in 01-ohms-law/tests/ · (b) no | **(a) yes** | Fielding |
 
 ## Approved fixes (🐛)
 
@@ -22,6 +26,8 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-001 | C1 | 01-ohms-law | Input loops asked twice per pass; the body call is now an error message | Fielding |
 | 2026-12-28 | CS-001 | C2 | 01-ohms-law | `ReadUnit` ignores case and rejects numbers (`Enum.IsDefined`) | Fielding |
 | 2026-12-28 | CS-001 | C3 | 01-ohms-law | Return `TryParse` directly, and remove unused lines | Fielding |
+| 2026-12-28 | CS-004 | C1 | 01-ohms-law | Unit input accepts only the letters V/I/R, not `1` or `V,I` (issue #6) | Fielding |
+| 2026-12-28 | CS-004 | C3 | 01-ohms-law | `ReadDouble` rejects `NaN` / `Infinity` (issue #6) | Fielding |
 
 ## Approved features (✨)
 

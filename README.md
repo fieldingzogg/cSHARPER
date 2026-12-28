@@ -21,5 +21,16 @@ Each program's folder holds its projects side by side. Libraries like `OhmsLaw.C
 ```
 01-ohms-law/
 ├── exc1/             console front end: input and output only
-└── OhmsLaw.Core/     engine library: Unit, Calculation, OhmsLawSolver, CalculationSheet
+├── OhmsLaw.Core/     engine library: Unit, Calculation, OhmsLawSolver, CalculationSheet
+└── tests/stress.ps1  pipes typed answers into the built exe and checks the output
 ```
+
+## Testing
+
+After building, from the cSHARPER folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\01-ohms-law\tests\stress.ps1
+```
+
+All cases should be green. The script's exit code is the number of failures.

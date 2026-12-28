@@ -1,7 +1,7 @@
 ﻿using System;
 
 
-namespace sharpdicer
+namespace SharpDicer.Core
 {
 
 

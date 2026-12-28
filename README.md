@@ -10,7 +10,7 @@ are logged in [DECISIONS.md](DECISIONS.md).
 
 | # | Folder | What it does | Concepts |
 |---|--------|--------------|----------|
-| 01 | [`01-ohms-law`](01-ohms-law/) | Solves V = I × R for whichever value you pick | enum + switch, `bool`/`out` Try-pattern input methods |
+| 01 | [`01-ohms-law`](01-ohms-law/) | Solves V = I × R for whichever value you pick | enum + switch, `bool`/`out` Try-pattern input methods, do-while loop, `List` of `record struct`s |
 
 ## Running
 

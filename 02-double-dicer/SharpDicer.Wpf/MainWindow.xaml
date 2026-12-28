@@ -43,7 +43,7 @@
         </Grid>
 
         <!-- IsDefault: pressing Enter anywhere in the window clicks it -->
-        <Button x:Name="DiceButton" AutomationProperties.AutomationId="DiceButton" Grid.Row="2" Content="DICE" IsDefault="True"
+        <Button x:Name="DiceButton" AutomationProperties.AutomationId="DiceButton" Grid.Row="2" Content="DICE" IsDefault="True" Click="Dice_Click"
                 HorizontalAlignment="Left" Margin="0,20,0,0" />
 
         <TextBlock x:Name="ResultText" AutomationProperties.AutomationId="ResultText" Grid.Row="3" TextWrapping="Wrap" Margin="0,20,0,0" />

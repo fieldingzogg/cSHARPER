@@ -4,4 +4,9 @@
     <Project Path="01-ohms-law/OhmsLaw.Core/OhmsLaw.Core.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Wpf/OhmsLaw.Wpf.csproj" />
   </Folder>
+  <Folder Name="/02-double-dicer/">
+    <Project Path="02-double-dicer/sharpdicer/sharpdicer.csproj" />
+    <Project Path="02-double-dicer/SharpDicer.Core/SharpDicer.Core.csproj" />
+    <Project Path="02-double-dicer/SharpDicer.Wpf/SharpDicer.Wpf.csproj" />
+  </Folder>
 </Solution>

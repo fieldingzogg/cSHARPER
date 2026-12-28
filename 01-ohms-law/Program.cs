@@ -10,6 +10,7 @@ namespace exc1
         const string vprompt = ("Enter Voltage in Volts: ");
         const string iprompt = ("Enter Current in Amperes: ");
         const string rprompt = ("Enter Resistance in Ohms: ");
+        const string moreprompt = ("More data to process? (y/n): ");
 
 
         //enum-switch
@@ -35,6 +36,19 @@ namespace exc1
 
             return Enum.TryParse(unit, true, out selected)
                    && Enum.IsDefined(selected);
+        }
+
+
+        // y/yes -> yes = true, n/no -> yes = false; returns false for anything else
+        public static bool ReadYesNo(string prompt, out bool yes)
+        {
+            Console.Write(prompt);
+
+            string? answer = Console.ReadLine()?.Trim().ToLower();
+
+            yes = answer == "y" || answer == "yes";
+
+            return yes || answer == "n" || answer == "no";
         }
 
 

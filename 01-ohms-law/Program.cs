@@ -108,8 +108,8 @@ namespace exc1
 
                             if (R == 0)
                             {
-                                Console.WriteLine("Resistance can't be 0 when solving for current.");
-                                return;
+                                Console.WriteLine("Resistance can't be 0 when solving for current. Skipping this calculation.");
+                                break;
                             }
 
                             double answer = V / R;
@@ -133,8 +133,8 @@ namespace exc1
 
                             if (I == 0)
                             {
-                                Console.WriteLine("Current can't be 0 when solving for resistance.");
-                                return;
+                                Console.WriteLine("Current can't be 0 when solving for resistance. Skipping this calculation.");
+                                break;
                             }
 
                             double answer = V / I;

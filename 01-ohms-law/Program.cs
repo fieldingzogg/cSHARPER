@@ -6,10 +6,10 @@ namespace exc1
     {
 
         // constants 
-        const string uniprompt = ("Enter Variable to solve for:   (V/I/R)");
-        const string vprompt = ("Enter Voltage in Volts");
-        const string iprompt = ("Enter Current in Amperes");
-        const string rprompt = ("Enter Resistance in Ohms");
+        const string uniprompt = ("Enter Variable to solve for (V/I/R): ");
+        const string vprompt = ("Enter Voltage in Volts: ");
+        const string iprompt = ("Enter Current in Amperes: ");
+        const string rprompt = ("Enter Resistance in Ohms: ");
 
 
         //enum-switch
@@ -19,7 +19,7 @@ namespace exc1
         //should store a double recieved from user. use smart chekcing 
         public static bool ReadDouble(string prompt, out double value)
         {
-            Console.WriteLine(prompt);
+            Console.Write(prompt);
 
             string? textdouble = Console.ReadLine();
 
@@ -29,7 +29,7 @@ namespace exc1
 
         public static bool ReadUnit(string prompt, out Unit selected)
         {
-            Console.WriteLine(prompt);
+            Console.Write(prompt);
 
             string? unit = Console.ReadLine();
 

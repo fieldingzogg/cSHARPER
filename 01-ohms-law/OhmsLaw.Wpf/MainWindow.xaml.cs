@@ -56,10 +56,12 @@ namespace OhmsLaw.Wpf
         {
             if (!ReadDouble(FirstInput.Text, out double first))
             {
+                ShowError($"{firstUnit} IS NOT A NUMBER");
                 return;
             }
             if (!ReadDouble(SecondInput.Text, out double second))
             {
+                ShowError($"{secondUnit} IS NOT A NUMBER");
                 return;
             }
 
@@ -77,6 +79,7 @@ namespace OhmsLaw.Wpf
 
             if (!OhmsLawSolver.TrySolve(solveFor, v, i, r, out Calculation calc, out SolveError error))
             {
+                ShowError(SolveErrorMessage(error, solveFor));
                 return;
             }
 
@@ -87,6 +90,34 @@ namespace OhmsLaw.Wpf
             SheetList.ScrollIntoView(line);
 
             ResultText.Text = ResultLine(calc);
+            StatusText.Text = "OK";
+        }
+
+
+        // shows the error and removes the old result, so it can't be mistaken for a new answer
+        private void ShowError(string message)
+        {
+            ResultText.Text = "";
+            StatusText.Text = $"ERR: {message}";
+        }
+
+
+        // the message to show when TrySolve fails
+        private static string SolveErrorMessage(SolveError error, Unit solvedFor)
+        {
+            switch (error)
+            {
+                case SolveError.DivideByZero:
+                    return solvedFor == Unit.I
+                        ? "R CANNOT BE 0 WHEN SOLVING FOR I"
+                        : "I CANNOT BE 0 WHEN SOLVING FOR R";
+                case SolveError.NegativeResistance:
+                    return solvedFor == Unit.R
+                        ? "R CAME OUT NEGATIVE (V AND I HAVE OPPOSITE SIGNS)"
+                        : "R CANNOT BE NEGATIVE";
+                default:
+                    return "RESULT IS TOO LARGE";
+            }
         }
 
 

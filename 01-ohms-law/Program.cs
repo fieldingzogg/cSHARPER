@@ -65,7 +65,7 @@ namespace exc1
 
             while (!ReadUnit(uniprompt, out selection))
             {
-                ReadUnit(uniprompt, out selection);
+                Console.WriteLine("Invalid choice, try again.");
             }
 
             switch (selection)
@@ -74,12 +74,12 @@ namespace exc1
                 {
                         while (!ReadDouble(iprompt, out I))
                         {
-                            ReadDouble(iprompt, out I);
+                            Console.WriteLine("Not a number, try again.");
                         }
                       
                         while (!ReadDouble(rprompt, out R))
                         {
-                            ReadDouble(rprompt, out R);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         
                         double answer = I * R; 
@@ -93,11 +93,11 @@ namespace exc1
                 {
                        while(! ReadDouble(vprompt, out V))
                         {
-                            ReadDouble(vprompt, out V);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         while (!ReadDouble(rprompt, out R))
                         {
-                            ReadDouble(rprompt, out R);
+                            Console.WriteLine("Not a number, try again.");
                         }
 
                         double answer = V / R;
@@ -112,11 +112,11 @@ namespace exc1
                     {
                         while(!ReadDouble(vprompt, out V))
                         {
-                            ReadDouble(vprompt, out V);
+                            Console.WriteLine("Not a number, try again.");
                         }
                         while (!ReadDouble(iprompt, out I))
                         {
-                            ReadDouble(iprompt, out I);
+                            Console.WriteLine("Not a number, try again.");
                         }
 
                         double answer = V / I;

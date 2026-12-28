@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\OhmsLaw.Core\OhmsLaw.Core.csproj" />
+  </ItemGroup>
+
 </Project>

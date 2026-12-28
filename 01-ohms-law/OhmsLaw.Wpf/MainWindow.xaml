@@ -1,0 +1,61 @@
+<Window x:Class="OhmsLaw.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ohm's Law" Width="640" Height="680" MinWidth="480" MinHeight="520"
+        Style="{StaticResource TerminalWindow}"
+        AutomationProperties.AutomationId="MainWindow">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <!-- the sheet gets all the height that's left -->
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- which value to solve for -->
+        <StackPanel Grid.Row="0">
+            <TextBlock x:Name="SolveForLabel" AutomationProperties.AutomationId="SolveForLabel" Text="&gt; SOLVE FOR:" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <RadioButton x:Name="VoltageRadio" AutomationProperties.AutomationId="VoltageRadio" GroupName="SolveFor" Checked="Unit_Checked" Content="VOLTAGE" Margin="0,0,24,0" />
+                <RadioButton x:Name="CurrentRadio" AutomationProperties.AutomationId="CurrentRadio" GroupName="SolveFor" Checked="Unit_Checked" Content="CURRENT" Margin="0,0,24,0" />
+                <RadioButton x:Name="ResistanceRadio" AutomationProperties.AutomationId="ResistanceRadio" GroupName="SolveFor" Checked="Unit_Checked" Content="RESISTANCE" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- the two known values; the labels depend on the radio button -->
+        <Grid Grid.Row="1" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="FirstLabel" AutomationProperties.AutomationId="FirstLabel" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="FirstInput" AutomationProperties.AutomationId="FirstInput"
+                     AutomationProperties.LabeledBy="{Binding ElementName=FirstLabel}"
+                     Grid.Row="0" Grid.Column="1" />
+            <TextBlock x:Name="SecondLabel" AutomationProperties.AutomationId="SecondLabel" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" />
+            <TextBox x:Name="SecondInput" AutomationProperties.AutomationId="SecondInput"
+                     AutomationProperties.LabeledBy="{Binding ElementName=SecondLabel}"
+                     Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" />
+        </Grid>
+
+        <!-- IsDefault: pressing Enter anywhere in the window clicks it -->
+        <Button x:Name="SolveButton" AutomationProperties.AutomationId="SolveButton" Grid.Row="2" Content="SOLVE" IsDefault="True" Click="Solve_Click"
+                HorizontalAlignment="Left" Margin="0,20,0,0" />
+
+        <TextBlock x:Name="ResultText" AutomationProperties.AutomationId="ResultText" Grid.Row="3" TextWrapping="Wrap" Margin="0,20,0,0" />
+        <TextBlock x:Name="StatusText" AutomationProperties.AutomationId="StatusText" Grid.Row="4" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+        <TextBlock x:Name="SheetLabel" AutomationProperties.AutomationId="SheetLabel" Grid.Row="5" Text="&gt; CALCULATION SHEET:" Margin="0,20,0,8" />
+        <ListBox x:Name="SheetList" AutomationProperties.AutomationId="SheetList" Grid.Row="6" />
+    </Grid>
+</Window>

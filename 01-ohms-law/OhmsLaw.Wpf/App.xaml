@@ -1,0 +1,166 @@
+<Application x:Class="OhmsLaw.Wpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- The whole terminal theme lives here. Change a color once and every control follows. -->
+        <SolidColorBrush x:Key="ScreenBrush" Color="#0A0F0A" />
+        <SolidColorBrush x:Key="GreenBrush" Color="#33FF66" />
+        <SolidColorBrush x:Key="DimGreenBrush" Color="#1F9940" />
+
+        <!-- The window sets the font and text color; the controls inside inherit them. -->
+        <Style x:Key="TerminalWindow" TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+
+        <!-- Dashed green box around whatever has keyboard focus (the default one is black). -->
+        <Style x:Key="TerminalFocus">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="-3" Stroke="{StaticResource GreenBrush}" StrokeDashArray="2 2" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- A style with no x:Key applies to every control of its TargetType. -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DimGreenBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="{StaticResource GreenBrush}" />
+            <Setter Property="SelectionBrush" Value="{StaticResource GreenBrush}" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <!-- WPF puts the typed text in the part with this exact name -->
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource GreenBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Colors swap (black on green) under the mouse and while pressed. -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource GreenBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,6" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TerminalFocus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource GreenBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource ScreenBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DimGreenBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource ScreenBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Drawn as text: ( ) when off, (*) when on. -->
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TerminalFocus}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <!-- the transparent background makes the gaps between letters clickable too -->
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock x:Name="Mark" Text="( ) " />
+                            <ContentPresenter />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Mark" Property="Text" Value="(*) " />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DimGreenBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <!-- Swaps colors when selected, in place of the default blue highlight. -->
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource GreenBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border Background="{TemplateBinding Background}" Padding="6,4">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource GreenBrush}" />
+                    <Setter Property="Foreground" Value="{StaticResource ScreenBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- A plain green bar with no arrows, for the vertical scroll bar on the sheet. -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Border Background="{StaticResource ScreenBrush}">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Rectangle Fill="{StaticResource DimGreenBrush}" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Application.Resources>
+</Application>

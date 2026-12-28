@@ -2,5 +2,6 @@
   <Folder Name="/01-ohms-law/">
     <Project Path="01-ohms-law/exc1/exc1.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Core/OhmsLaw.Core.csproj" />
+    <Project Path="01-ohms-law/OhmsLaw.Wpf/OhmsLaw.Wpf.csproj" />
   </Folder>
 </Solution>

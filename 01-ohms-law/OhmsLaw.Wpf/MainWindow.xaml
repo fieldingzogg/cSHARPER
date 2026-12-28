@@ -42,7 +42,7 @@
             <TextBox x:Name="FirstInput" AutomationProperties.AutomationId="FirstInput"
                      AutomationProperties.LabeledBy="{Binding ElementName=FirstLabel}"
                      Grid.Row="0" Grid.Column="1" />
-            <TextBlock x:Name="SecondLabel" AutomationProperties.AutomationId="SecondLabel" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBlock x:Name="SecondLabel" AutomationProperties.AutomationId="SecondLabel" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" />
             <TextBox x:Name="SecondInput" AutomationProperties.AutomationId="SecondInput"
                      AutomationProperties.LabeledBy="{Binding ElementName=SecondLabel}"
                      Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" />

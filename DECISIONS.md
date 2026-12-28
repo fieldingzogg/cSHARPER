@@ -26,6 +26,9 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-005 | C8 | 01-ohms-law | Add AutomationIds now? | (a) yes, on every control · other options were in chat | **(a) yes, on every control** | Fielding |
 | 2026-12-28 | CS-005 | C10 | 01-ohms-law | When does the window's sheet show calculations? (the console keeps CS-002 C5) | (a) from the first calc · (b) only with 2+ calcs | **(a) from the first calc** | Fielding |
 | 2026-12-28 | CS-005 | C11 | 01-ohms-law | When do the input boxes clear? | (a) keep after SOLVE, clear when V/I/R is switched · (b) clear after every SOLVE · (c) never | **(a) keep after SOLVE, clear on V/I/R switch** | Fielding |
+| 2026-12-28 | CS-006 | D1 | 02-double-dicer | Look and behavior of the dicer window | "Same exact style" as CS-005 | **Same as CS-005** (C3, C4, C6, C7, C8, C10, and boxes kept after the button) | Fielding |
+| 2026-12-28 | CS-006 | D2 | 02-double-dicer | Where does it live? | (a) in cSHARPER, so both windows are in one solution · (b) in the doubledicer repo | **(a) in cSHARPER** | Claude (Fielding said to only ask if needed) |
+| 2026-12-28 | CS-006 | D3 | 02-double-dicer | Allow NaN, Infinity and dividing by 0? | (a) yes, like the console · (b) reject, like Ohm's law | **(a) yes, like the console** | Claude (Fielding said to only ask if needed) |
 
 ## Approved fixes (🐛)
 
@@ -47,3 +50,4 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-005 | C2 | 01-ohms-law | New `OhmsLaw.Wpf` project using `OhmsLaw.Core` | #8 | Fielding |
 | 2026-12-28 | CS-005 | C5 | 01-ohms-law | Terminal theme: one set of styles in `App.xaml` | #8 | Fielding |
 | 2026-12-28 | CS-005 | C9 | 01-ohms-law | README row and how to run the WPF app | #8 | Fielding |
+| 2026-12-28 | CS-006 | C1-C6 | 02-double-dicer | Double dicer console, `SharpDicer.Core` and a terminal-style WPF window | chat | Fielding |

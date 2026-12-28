@@ -2,5 +2,57 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Double Dicer" Width="820" Height="720" MinWidth="800" MinHeight="520"
-        Style="{StaticResource TerminalWindow}">
+        Style="{StaticResource TerminalWindow}"
+        AutomationProperties.AutomationId="MainWindow">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <!-- the sheet gets all the height that's left -->
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleLabel" AutomationProperties.AutomationId="TitleLabel" Grid.Row="0" Text="&gt; IEEE 754 INSPECTOR" />
+
+        <!-- the double to dice is numerator / denominator -->
+        <Grid Grid.Row="1" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="NumeratorLabel" AutomationProperties.AutomationId="NumeratorLabel"
+                       Grid.Row="0" Grid.Column="0" Text="&gt; NUMERATOR:" VerticalAlignment="Center" />
+            <TextBox x:Name="NumeratorInput" AutomationProperties.AutomationId="NumeratorInput"
+                     AutomationProperties.LabeledBy="{Binding ElementName=NumeratorLabel}"
+                     Grid.Row="0" Grid.Column="1" />
+            <TextBlock x:Name="DenominatorLabel" AutomationProperties.AutomationId="DenominatorLabel"
+                       Grid.Row="1" Grid.Column="0" Text="&gt; DENOMINATOR:" VerticalAlignment="Center" Margin="0,8,0,0" />
+            <TextBox x:Name="DenominatorInput" AutomationProperties.AutomationId="DenominatorInput"
+                     AutomationProperties.LabeledBy="{Binding ElementName=DenominatorLabel}"
+                     Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" />
+        </Grid>
+
+        <!-- IsDefault: pressing Enter anywhere in the window clicks it -->
+        <Button x:Name="DiceButton" AutomationProperties.AutomationId="DiceButton" Grid.Row="2" Content="DICE" IsDefault="True"
+                HorizontalAlignment="Left" Margin="0,20,0,0" />
+
+        <TextBlock x:Name="ResultText" AutomationProperties.AutomationId="ResultText" Grid.Row="3" TextWrapping="Wrap" Margin="0,20,0,0" />
+        <TextBlock x:Name="StatusText" AutomationProperties.AutomationId="StatusText" Grid.Row="4" Text="READY" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+        <TextBlock x:Name="SheetLabel" AutomationProperties.AutomationId="SheetLabel" Grid.Row="5" Text="&gt; DICE SHEET:" Margin="0,20,0,8" />
+
+        <!-- CanContentScroll="False" scrolls smoothly; the default jumps a whole report at a time -->
+        <ListBox x:Name="SheetList" AutomationProperties.AutomationId="SheetList" Grid.Row="6"
+                 ScrollViewer.CanContentScroll="False" />
+    </Grid>
 </Window>

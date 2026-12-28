@@ -37,6 +37,7 @@ Fill in the two boxes, then press the button (SOLVE or DICE) or Enter. In Ohm's 
 ├── exc1/             console front end: input and output only
 ├── OhmsLaw.Core/     engine library: Unit, Calculation, OhmsLawSolver, CalculationSheet
 ├── OhmsLaw.Wpf/      WPF front end: the window and its terminal theme
+├── OhmsLaw.UiTests/  FlaUI + NUnit tests that drive the real window
 └── tests/stress.ps1  pipes typed answers into the built exe and checks the output
 
 02-double-dicer/
@@ -53,4 +54,12 @@ After building, from the cSHARPER folder:
 powershell -ExecutionPolicy Bypass -File .\01-ohms-law\tests\stress.ps1
 ```
 
-All cases should be green. The script's exit code is the number of failures. It tests `exc1` only; the other apps have no automated tests yet.
+All cases should be green. The script's exit code is the number of failures. It tests `exc1` only.
+
+The Ohm's law window has FlaUI tests. Run them from **Test → Test Explorer** in Visual Studio, or:
+
+```powershell
+dotnet test .\01-ohms-law\OhmsLaw.UiTests
+```
+
+They open and close real windows, so they need a signed-in, unlocked desktop. The double dicer has no automated tests yet.

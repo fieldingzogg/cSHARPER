@@ -29,6 +29,7 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-006 | D1 | 02-double-dicer | Look and behavior of the dicer window | "Same exact style" as CS-005 | **Same as CS-005** (C3, C4, C6, C7, C8, C10, and boxes kept after the button) | Fielding |
 | 2026-12-28 | CS-006 | D2 | 02-double-dicer | Where does it live? | (a) in cSHARPER, so both windows are in one solution · (b) in the doubledicer repo | **(a) in cSHARPER** | Claude (Fielding said to only ask if needed) |
 | 2026-12-28 | CS-006 | D3 | 02-double-dicer | Allow NaN, Infinity and dividing by 0? | (a) yes, like the console · (b) reject, like Ohm's law | **(a) yes, like the console** | Claude (Fielding said to only ask if needed) |
+| 2026-12-28 | CS-007 | D1 | 01-ohms-law | Which test framework for the FlaUI tests? | NUnit | **NUnit** | Fielding |
 
 ## Approved fixes (🐛)
 
@@ -53,3 +54,4 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-005 | C9 | 01-ohms-law | README row and how to run the WPF app | #8 | Fielding |
 | 2026-12-28 | CS-006 | C1-C6 | 02-double-dicer | Double dicer console, `SharpDicer.Core` and a terminal-style WPF window | chat | Fielding |
 | 2026-12-28 | CS-006 | C8 | 02-double-dicer | Hint line under the boxes showing that e-notation works | chat | Fielding |
+| 2026-12-28 | CS-007 | C1 | 01-ohms-law | `OhmsLaw.UiTests`: FlaUI project with three starter tests | chat | Fielding |

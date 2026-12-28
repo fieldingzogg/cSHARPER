@@ -76,6 +76,21 @@ namespace exc1
         }
 
 
+        // the message to show when TrySolve fails
+        public static string SolveErrorMessage(SolveError error, Unit solvedFor)
+        {
+            switch (error)
+            {
+                case SolveError.DivideByZero:
+                    return solvedFor == Unit.I
+                        ? "Resistance can't be 0 when solving for current. Skipping this calculation."
+                        : "Current can't be 0 when solving for resistance. Skipping this calculation.";
+                default:
+                    return "Result is too large to calculate. Skipping this calculation.";
+            }
+        }
+
+
         public static void PrintSheet(CalculationSheet sheet)
         {
             Console.WriteLine();
@@ -126,7 +141,11 @@ namespace exc1
                                 Console.WriteLine("Not a number, try again.");
                             }
 
-                            OhmsLawSolver.TrySolve(Unit.V, 0, I, R, out Calculation calc);
+                            if (!OhmsLawSolver.TrySolve(Unit.V, 0, I, R, out Calculation calc, out SolveError error))
+                            {
+                                Console.WriteLine(SolveErrorMessage(error, Unit.V));
+                                break;
+                            }
 
                             Console.WriteLine($"Your result in Volts is {calc.V} V");
                             sheet.Add(calc);
@@ -145,9 +164,9 @@ namespace exc1
                                 Console.WriteLine("Not a number, try again.");
                             }
 
-                            if (!OhmsLawSolver.TrySolve(Unit.I, V, 0, R, out Calculation calc))
+                            if (!OhmsLawSolver.TrySolve(Unit.I, V, 0, R, out Calculation calc, out SolveError error))
                             {
-                                Console.WriteLine("Resistance can't be 0 when solving for current. Skipping this calculation.");
+                                Console.WriteLine(SolveErrorMessage(error, Unit.I));
                                 break;
                             }
 
@@ -168,9 +187,9 @@ namespace exc1
                                 Console.WriteLine("Not a number, try again.");
                             }
 
-                            if (!OhmsLawSolver.TrySolve(Unit.R, V, I, 0, out Calculation calc))
+                            if (!OhmsLawSolver.TrySolve(Unit.R, V, I, 0, out Calculation calc, out SolveError error))
                             {
-                                Console.WriteLine("Current can't be 0 when solving for resistance. Skipping this calculation.");
+                                Console.WriteLine(SolveErrorMessage(error, Unit.R));
                                 break;
                             }
 

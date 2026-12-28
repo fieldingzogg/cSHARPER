@@ -52,3 +52,4 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-005 | C5 | 01-ohms-law | Terminal theme: one set of styles in `App.xaml` | #8 | Fielding |
 | 2026-12-28 | CS-005 | C9 | 01-ohms-law | README row and how to run the WPF app | #8 | Fielding |
 | 2026-12-28 | CS-006 | C1-C6 | 02-double-dicer | Double dicer console, `SharpDicer.Core` and a terminal-style WPF window | chat | Fielding |
+| 2026-12-28 | CS-006 | C8 | 02-double-dicer | Hint line under the boxes showing that e-notation works | chat | Fielding |

@@ -28,6 +28,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock x:Name="NumeratorLabel" AutomationProperties.AutomationId="NumeratorLabel"
@@ -40,6 +41,9 @@
             <TextBox x:Name="DenominatorInput" AutomationProperties.AutomationId="DenominatorInput"
                      AutomationProperties.LabeledBy="{Binding ElementName=DenominatorLabel}"
                      Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" />
+            <TextBlock x:Name="HintLabel" AutomationProperties.AutomationId="HintLabel"
+                       Grid.Row="2" Grid.Column="1" Text="E-NOTATION OK: 5e-324, 1.7e308"
+                       Foreground="{StaticResource DimGreenBrush}" Margin="0,6,0,0" />
         </Grid>
 
         <!-- IsDefault: pressing Enter anywhere in the window clicks it -->

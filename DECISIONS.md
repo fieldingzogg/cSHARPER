@@ -10,6 +10,10 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-002 | C5 | 01-ohms-law | When is the calculation sheet printed? | (a) only with 2+ calcs · (b) always | **(a) only with 2+ calcs** | Fielding |
 | 2026-12-28 | CS-002 | C6 | 01-ohms-law | Divide by zero inside the loop (**overrides CS-001 C4**) | (a) message, skip that calc · (b) re-ask the value · (c) keep ending the program | **(a) message, skip that calc** | Fielding |
 | 2026-12-28 | CS-002 | C7 | 01-ohms-law | Number format on the sheet | (a) up to 4 decimals · (b) full precision · (c) always 2 decimals | **(b) full precision** | Fielding |
+| 2026-12-28 | CS-003 | C1 | 01-ohms-law | Where does the engine live? | (a) separate library project · (b) separate file, same project | **(a) separate library project** (`OhmsLaw.Core`) | Fielding |
+| 2026-12-28 | CS-003 | C2 | 01-ohms-law | Engine API | (a) one `TrySolve(Unit, v, i, r, out Calculation)` · (b) three Calc methods | **(a) one TrySolve method** | Fielding |
+| 2026-12-28 | CS-003 | C3 | 01-ohms-law | Who holds the sheet? | (a) engine `CalculationSheet` class · (b) each front end | **(a) engine CalculationSheet class** | Fielding |
+| 2026-12-28 | CS-003 | C4 | 01-ohms-law | When to start CS-003 | (a) now, stacked on CS-002 · (b) after PR #3 is merged | **(b) after PR #3 is merged** | Fielding |
 
 ## Approved fixes (🐛)
 

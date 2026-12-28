@@ -19,34 +19,22 @@ namespace exc1
         //should store a double recieved from user. use smart chekcing 
         public static bool ReadDouble(string prompt, out double value)
         {
-            value = 0;
-            bool ok = false;
-
             Console.WriteLine(prompt);
 
             string? textdouble = Console.ReadLine();
 
-            ok = double.TryParse(textdouble, out value);
-
-            if (ok) { return true; }
-            else { return false; }
+            return double.TryParse(textdouble, out value);
         }
 
 
         public static bool ReadUnit(string prompt, out Unit selected)
         {
-            bool ok = false;
-            selected = 0;
-
             Console.WriteLine(prompt);
 
             string? unit = Console.ReadLine();
 
-            ok = Enum.TryParse(unit, true, out selected)
-                 && Enum.IsDefined(selected);
-
-            if (ok) { return true; }
-            else return false;
+            return Enum.TryParse(unit, true, out selected)
+                   && Enum.IsDefined(selected);
         }
 
 

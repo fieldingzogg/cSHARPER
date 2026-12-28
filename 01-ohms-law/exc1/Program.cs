@@ -33,10 +33,16 @@ namespace exc1
         {
             Console.Write(prompt);
 
-            string? unit = Console.ReadLine();
+            string? unit = Console.ReadLine()?.Trim().ToUpper();
 
-            return Enum.TryParse(unit, true, out selected)
-                   && Enum.IsDefined(selected);
+            // only the letters themselves: Enum.TryParse would also accept "1" or "V,I"
+            switch (unit)
+            {
+                case "V": selected = Unit.V; return true;
+                case "I": selected = Unit.I; return true;
+                case "R": selected = Unit.R; return true;
+                default:  selected = default; return false;
+            }
         }
 
 

@@ -9,17 +9,25 @@ namespace sharpdicer
             Console.WriteLine("Double Dicer - IEEE 754 Inspector");
 
             List<double> inputs = new List<double>();
-            string? runitback;
+            string runitback;
 
-            do
+            try
             {
-                double numerator = ReadDouble("Enter numerator: ");
-                double denominator = ReadDouble("Enter denominator: ");
-                inputs.Add(numerator / denominator);
+                do
+                {
+                    double numerator = ReadDouble("Enter numerator: ");
+                    double denominator = ReadDouble("Enter denominator: ");
+                    inputs.Add(numerator / denominator);
 
-                Console.Write(" More? (y/n): ");
-                runitback = Console.ReadLine();
-            } while (runitback?.Trim().ToLower() == "y");
+                    Console.Write(" More? (y/n): ");
+                    runitback = ReadLineOrStop();
+                } while (runitback.Trim().ToLower() == "y");
+            }
+            catch (EndOfStreamException)
+            {
+                Console.WriteLine();
+                Console.WriteLine("Input ended.");
+            }
 
             Console.WriteLine();
             foreach (double value in inputs)
@@ -29,12 +37,28 @@ namespace sharpdicer
 
             }
         }
+
+        // Reads one line of input. If the input has ended (ReadLine returns null:
+        // Ctrl+Z, or a test that runs out of answers), throws EndOfStreamException,
+        // which Main catches to stop asking and print the reports so far.
+        static string ReadLineOrStop()
+        {
+            string? line = Console.ReadLine();
+
+            if (line == null)
+            {
+                throw new EndOfStreamException();
+            }
+
+            return line;
+        }
+
         static double ReadDouble(string prompt)
         {
             double value;
             Console.Write(prompt);
 
-            while (!double.TryParse(Console.ReadLine(), out value))
+            while (!double.TryParse(ReadLineOrStop(), out value))
             {
                 Console.Write("Not a number, try again: ");
             }

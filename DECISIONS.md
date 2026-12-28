@@ -39,6 +39,7 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-001 | C3 | 01-ohms-law | Return `TryParse` directly, and remove unused lines | Fielding |
 | 2026-12-28 | CS-004 | C1 | 01-ohms-law | Unit input accepts only the letters V/I/R, not `1` or `V,I` (issue #6) | Fielding |
 | 2026-12-28 | CS-004 | C3 | 01-ohms-law | `ReadDouble` rejects `NaN` / `Infinity` (issue #6) | Fielding |
+| 2026-12-28 | CS-006 | C7 | 02-double-dicer | End the session cleanly when input ends, then print the reports so far (same as CS-004 C2) | Fielding |
 
 ## Approved features (✨)
 

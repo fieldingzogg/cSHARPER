@@ -16,6 +16,9 @@ namespace exc1
         //enum-switch
         public enum Unit { V, I, R };
 
+        // one finished calculation, kept for the summary sheet
+        public record struct Calculation(int Number, Unit SolvedFor, double V, double I, double R);
+
 
         //should store a double recieved from user. use smart chekcing 
         public static bool ReadDouble(string prompt, out double value)
@@ -65,6 +68,7 @@ namespace exc1
 
             Unit selection;
             bool more;
+            List<Calculation> sheet = new List<Calculation>();
 
 
             do
@@ -91,6 +95,7 @@ namespace exc1
                             double answer = I * R; 
                         
                             Console.WriteLine($"Your result in Volts is {answer} V");
+                            sheet.Add(new Calculation(sheet.Count + 1, Unit.V, answer, I, R));
                         
                             break;
                     }
@@ -115,6 +120,7 @@ namespace exc1
                             double answer = V / R;
 
                             Console.WriteLine($" your result in ampers is :{answer} A");
+                            sheet.Add(new Calculation(sheet.Count + 1, Unit.I, V, answer, R));
                         
                             break; 
 
@@ -140,6 +146,7 @@ namespace exc1
                             double answer = V / I;
                         
                             Console.WriteLine($"Your result in Ohms is: {answer}");
+                            sheet.Add(new Calculation(sheet.Count + 1, Unit.R, V, I, answer));
                         
                             break; 
                         }

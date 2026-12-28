@@ -25,7 +25,8 @@ namespace exc1
 
             string? textdouble = Console.ReadLine();
 
-            return double.TryParse(textdouble, out value);
+            // IsFinite rejects "NaN", "Infinity" and "-Infinity", which TryParse accepts
+            return double.TryParse(textdouble, out value) && double.IsFinite(value);
         }
 
 

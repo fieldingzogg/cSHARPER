@@ -85,6 +85,8 @@ namespace exc1
                     return solvedFor == Unit.I
                         ? "Resistance can't be 0 when solving for current. Skipping this calculation."
                         : "Current can't be 0 when solving for resistance. Skipping this calculation.";
+                case SolveError.NegativeResistance:
+                    return "Resistance came out negative (V and I have opposite signs). Skipping this calculation.";
                 default:
                     return "Result is too large to calculate. Skipping this calculation.";
             }
@@ -136,9 +138,9 @@ namespace exc1
                             {
                                 Console.WriteLine("Not a number, try again.");
                             }
-                            while (!ReadDouble(rprompt, out R))
+                            while (!ReadDouble(rprompt, out R) || R < 0)
                             {
-                                Console.WriteLine("Not a number, try again.");
+                                Console.WriteLine(R < 0 ? "Resistance can't be negative, try again." : "Not a number, try again.");
                             }
 
                             if (!OhmsLawSolver.TrySolve(Unit.V, 0, I, R, out Calculation calc, out SolveError error))
@@ -159,9 +161,9 @@ namespace exc1
                             {
                                 Console.WriteLine("Not a number, try again.");
                             }
-                            while (!ReadDouble(rprompt, out R))
+                            while (!ReadDouble(rprompt, out R) || R < 0)
                             {
-                                Console.WriteLine("Not a number, try again.");
+                                Console.WriteLine(R < 0 ? "Resistance can't be negative, try again." : "Not a number, try again.");
                             }
 
                             if (!OhmsLawSolver.TrySolve(Unit.I, V, 0, R, out Calculation calc, out SolveError error))

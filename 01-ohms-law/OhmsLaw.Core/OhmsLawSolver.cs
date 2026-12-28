@@ -4,7 +4,7 @@ namespace OhmsLaw.Core
     public enum Unit { V, I, R }
 
     // why TrySolve failed (None when it succeeded)
-    public enum SolveError { None, DivideByZero, ResultTooLarge }
+    public enum SolveError { None, DivideByZero, ResultTooLarge, NegativeResistance }
 
     // one finished calculation
     public record struct Calculation(int Number, Unit SolvedFor, double V, double I, double R)
@@ -26,6 +26,7 @@ namespace OhmsLaw.Core
         // Returns false (with a default result) and says why in `error`:
         //   DivideByZero   - R is 0 when solving for I, or I is 0 when solving for R
         //   ResultTooLarge - the answer is too big for a double (it would be infinity)
+        //   NegativeResistance - R is negative (given, or V and I had opposite signs)
         // Number is left at 0; CalculationSheet assigns it.
         public static bool TrySolve(Unit solveFor, double v, double i, double r,
                                     out Calculation result, out SolveError error)
@@ -59,6 +60,12 @@ namespace OhmsLaw.Core
             if (!double.IsFinite(result.V) || !double.IsFinite(result.I) || !double.IsFinite(result.R))
             {
                 return Fail(SolveError.ResultTooLarge, out result, out error);
+            }
+
+            // negative V and I are fine (polarity/direction); negative R isn't physical
+            if (result.R < 0)
+            {
+                return Fail(SolveError.NegativeResistance, out result, out error);
             }
 
             error = SolveError.None;

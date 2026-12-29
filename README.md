@@ -2,9 +2,9 @@
 
 Small C# programs (console, and now WPF), built to learn C# and later to practice FlaUI UI-automation testing.
 
-Every program follows the [workflow](WORKFLOW.md): **Claude writes the code, and Fielding
-writes the specs, makes every design decision, reviews every change and merges.** Decisions
-are logged in [DECISIONS.md](DECISIONS.md).
+Every program follows the [workflow](WORKFLOW.md): **Fielding writes the code and the tests,
+with Claude guiding and handling git. Fielding makes every decision and merges.** Earlier
+decisions are logged in [DECISIONS.md](DECISIONS.md).
 
 ## Programs
 

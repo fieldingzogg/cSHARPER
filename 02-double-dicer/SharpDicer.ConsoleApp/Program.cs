@@ -1,6 +1,6 @@
 ﻿using SharpDicer.Core;
 
-namespace sharpdicer
+namespace SharpDicer.ConsoleApp
 {
     internal class Program
     {

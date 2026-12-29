@@ -31,6 +31,7 @@ Every 🔀 decision, who made it and what was chosen. Newest at the bottom.
 | 2026-12-28 | CS-006 | D3 | 02-double-dicer | Allow NaN, Infinity and dividing by 0? | (a) yes, like the console · (b) reject, like Ohm's law | **(a) yes, like the console** | Claude (Fielding said to only ask if needed) |
 | 2026-12-28 | CS-007 | D1 | 01-ohms-law | Which test framework for the FlaUI tests? | NUnit | **NUnit** | Fielding |
 | 2026-12-29 | CS-009 | C3 | both (repo layout) | Where do the UI tests live? | (a) beside each app, in `<App>\<App>.UiTests` Â· (b) one top-level `tests` folder | **(a) beside each app** (no folders moved) | Fielding |
+| 2026-12-29 | CS-010 | C1 | both (repo names) | Rename the inconsistent names to match the rest? | (a) rename: `OhmsLaw.ConsoleApp`, `SharpDicer.ConsoleApp`, `DoubleDicer.cs` Â· (b) leave as is | **(a) rename** | Fielding |
 
 ## Approved fixes (🐛)
 

@@ -18,7 +18,7 @@ are logged in [DECISIONS.md](DECISIONS.md).
 
 Open `cSHARPER.slnx` in Visual Studio. Right-click a project → **Set as Startup Project**, then press Run.
 
-Each program's folder holds its projects side by side. Libraries like `OhmsLaw.Core` can't run on their own: set a front end as the startup project: `exc1` or `sharpdicer` (console), `OhmsLaw.Wpf` or `SharpDicer.Wpf` (window).
+Each program's folder holds its projects side by side. Libraries like `OhmsLaw.Core` can't run on their own: set a front end as the startup project: `OhmsLaw.ConsoleApp` or `SharpDicer.ConsoleApp` (console), `OhmsLaw.Wpf` or `SharpDicer.Wpf` (window).
 
 To run a window from the cSHARPER folder instead:
 
@@ -34,16 +34,16 @@ Fill in the two boxes, then press the button (SOLVE or DICE) or Enter. In Ohm's 
 
 ```
 01-ohms-law/
-├── exc1/             console front end: input and output only
-├── OhmsLaw.Core/     engine library: Unit, Calculation, OhmsLawSolver, CalculationSheet
-├── OhmsLaw.Wpf/      WPF front end: the window and its terminal theme
-├── OhmsLaw.UiTests/  FlaUI + NUnit tests that drive the real window
-└── tests/stress.ps1  pipes typed answers into the built exe and checks the output
+├── OhmsLaw.ConsoleApp/  console front end: input and output only
+├── OhmsLaw.Core/        engine library: Unit, Calculation, OhmsLawSolver, CalculationSheet
+├── OhmsLaw.Wpf/         WPF front end: the window and its terminal theme
+├── OhmsLaw.UiTests/     FlaUI + NUnit tests that drive the real window
+└── tests/stress.ps1     pipes typed answers into the built exe and checks the output
 
 02-double-dicer/
-├── sharpdicer/       console front end
-├── SharpDicer.Core/  engine library: DoubleDicer, DicedDouble, DoubleType
-└── SharpDicer.Wpf/   WPF front end, same terminal theme
+├── SharpDicer.ConsoleApp/  console front end
+├── SharpDicer.Core/        engine library: DoubleDicer, DicedDouble, DoubleType
+└── SharpDicer.Wpf/         WPF front end, same terminal theme
 ```
 
 ## Testing
@@ -54,7 +54,7 @@ After building, from the cSHARPER folder:
 powershell -ExecutionPolicy Bypass -File .\01-ohms-law\tests\stress.ps1
 ```
 
-All cases should be green. The script's exit code is the number of failures. It tests `exc1` only.
+All cases should be green. The script's exit code is the number of failures. It tests `OhmsLaw.ConsoleApp` only.
 
 The Ohm's law window has FlaUI tests. Run them from **Test → Test Explorer** in Visual Studio, or:
 

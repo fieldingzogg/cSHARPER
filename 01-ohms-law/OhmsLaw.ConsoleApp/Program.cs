@@ -1,7 +1,7 @@
 ﻿
 using OhmsLaw.Core;
 
-namespace exc1
+namespace OhmsLaw.ConsoleApp
 {
 
     class Program

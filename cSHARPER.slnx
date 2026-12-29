@@ -1,12 +1,12 @@
 <Solution>
   <Folder Name="/01-ohms-law/">
-    <Project Path="01-ohms-law/exc1/exc1.csproj" />
+    <Project Path="01-ohms-law/OhmsLaw.ConsoleApp/OhmsLaw.ConsoleApp.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Core/OhmsLaw.Core.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.Wpf/OhmsLaw.Wpf.csproj" />
     <Project Path="01-ohms-law/OhmsLaw.UiTests/OhmsLaw.UiTests.csproj" />
   </Folder>
   <Folder Name="/02-double-dicer/">
-    <Project Path="02-double-dicer/sharpdicer/sharpdicer.csproj" />
+    <Project Path="02-double-dicer/SharpDicer.ConsoleApp/SharpDicer.ConsoleApp.csproj" />
     <Project Path="02-double-dicer/SharpDicer.Core/SharpDicer.Core.csproj" />
     <Project Path="02-double-dicer/SharpDicer.Wpf/SharpDicer.Wpf.csproj" />
     <Project Path="02-double-dicer/SharpDicer.UiTests/SharpDicer.UiTests.csproj" />

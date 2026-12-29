@@ -1,12 +1,12 @@
-# Stress test for 01-ohms-law (exc1).
+# Stress test for 01-ohms-law (OhmsLaw.ConsoleApp).
 # Build first (Build -> Rebuild Solution), then from the cSHARPER folder run:
 #   powershell -ExecutionPolicy Bypass -File .\01-ohms-law\tests\stress.ps1
 #
-# Each case pipes typed answers into the real exc1.exe and checks what it prints.
+# Each case pipes typed answers into the real OhmsLaw.ConsoleApp.exe and checks what it prints.
 # The cases describe CORRECT behavior, so any FAIL or HANG is a bug.
 # Exit code = number of failing cases (0 = all green).
 
-$exe = Join-Path $PSScriptRoot "..\exc1\bin\Debug\net11.0\exc1.exe"
+$exe = Join-Path $PSScriptRoot "..\OhmsLaw.ConsoleApp\bin\Debug\net11.0\OhmsLaw.ConsoleApp.exe"
 if (-not (Test-Path $exe)) {
     Write-Host "Can't find $exe" -ForegroundColor Yellow
     Write-Host "Build the solution in Visual Studio first." -ForegroundColor Yellow
@@ -34,13 +34,13 @@ function Test-Case {
 
     if (-not (Wait-Job $job -Timeout 5)) {
         Stop-Job $job; Remove-Job $job -Force
-        Get-Process exc1 -ErrorAction SilentlyContinue | Stop-Process -Force
+        Get-Process OhmsLaw.ConsoleApp -ErrorAction SilentlyContinue | Stop-Process -Force
         Write-Host ("HANG  {0}" -f $Name) -ForegroundColor Red
         $script:failed++
         return
     }
     $out = Receive-Job $job; Remove-Job $job
-    Get-Process exc1 -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process OhmsLaw.ConsoleApp -ErrorAction SilentlyContinue | Stop-Process -Force
 
     $ok = $out -match $Expect
     if ($ExpectNot -ne "" -and $out -match $ExpectNot) { $ok = $false }

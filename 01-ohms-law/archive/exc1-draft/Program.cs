@@ -1,0 +1,134 @@
+﻿
+namespace exc1
+{
+
+    class Program
+    {
+
+        // constants
+        const string uniprompt = ("Enter Variable to solve for (V/I/R): ");
+        const string vprompt = ("Enter Voltage in Volts: ");
+        const string iprompt = ("Enter Current in Amperes: ");
+        const string rprompt = ("Enter Resistance in Ohms: ");
+
+
+        //enum-switch
+        public enum Unit { V, I, R };
+
+
+        //should store a double recieved from user. use smart chekcing
+        public static bool ReadDouble(string prompt, out double value)
+        {
+            Console.Write(prompt);
+
+            string? textdouble = Console.ReadLine();
+
+            return double.TryParse(textdouble, out value);
+        }
+
+
+        public static bool ReadUnit(string prompt, out Unit selected)
+        {
+            Console.Write(prompt);
+
+            string? unit = Console.ReadLine();
+
+            return Enum.TryParse(unit, true, out selected)
+                   && Enum.IsDefined(selected);
+        }
+
+
+
+
+        //should return a Unit V, I or R, of int. feeds into switch
+
+
+        public static void Main(string[] args)
+        {
+            double V;
+            double I;
+            double R;
+
+            Unit selection;
+
+
+            while (!ReadUnit(uniprompt, out selection))
+            {
+                Console.WriteLine("Invalid choice, try again.");
+            }
+
+            switch (selection)
+            {
+                case Unit.V:
+                {
+                        while (!ReadDouble(iprompt, out I))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        while (!ReadDouble(rprompt, out R))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        double answer = I * R;
+
+                        Console.WriteLine($"Your result in Volts is {answer} V");
+
+                        return;
+                }
+
+                case Unit.I:
+                {
+                       while(! ReadDouble(vprompt, out V))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+                        while (!ReadDouble(rprompt, out R))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (R == 0)
+                        {
+                            Console.WriteLine("Resistance can't be 0 when solving for current.");
+                            return;
+                        }
+
+                        double answer = V / R;
+
+                        Console.WriteLine($" your result in ampers is :{answer} A");
+
+                        return;
+
+                }
+
+                case Unit.R:
+                    {
+                        while(!ReadDouble(vprompt, out V))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+                        while (!ReadDouble(iprompt, out I))
+                        {
+                            Console.WriteLine("Not a number, try again.");
+                        }
+
+                        if (I == 0)
+                        {
+                            Console.WriteLine("Current can't be 0 when solving for resistance.");
+                            return;
+                        }
+
+                        double answer = V / I;
+
+                        Console.WriteLine($"Your result in Ohms is: {answer}");
+
+                        return;
+                    }
+            }
+
+        }
+    }
+}
+

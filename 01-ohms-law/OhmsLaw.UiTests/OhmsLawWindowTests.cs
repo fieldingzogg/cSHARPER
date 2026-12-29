@@ -53,15 +53,21 @@ namespace OhmsLaw.UiTests
 
 
         [Test]
-        public void NegativeResistance_ShowsErrorAndSkipsSheet()
+        public void NegativeResistance_ClearsOldResultAndSkipsSheet()
         {
+            // Set UP: a good calculation (the app starts on VOLTAGE)
+            Solve("2", "4");
+            WaitForText("StatusText", "OK");
+            Assert.That(ReadText("ResultText"), Is.EqualTo("> RESULT: V = 8 V");
+
+            // DO: now bad entry
             Solve("2", "-4");
-
             WaitForText("StatusText", "ERR: R CANNOT BE NEGATIVE");
-            Assert.That(ReadText("ResultText"), Is.Empty);
-            Assert.That(SheetCount(), Is.EqualTo(0));
-        }
 
+            // CHECK : old result shoudl be gone, and sheet should have 1 row
+            Assert.That(ReadText)("ResultText"), Is.Empty);
+            Assert.That(SheetCount(), Is.EqualTo(1)); 
+        }
 
         [Test]
         public void SwitchingToCurrent_ClearsBoxesAndKeepsSheet()
@@ -78,7 +84,17 @@ namespace OhmsLaw.UiTests
             Assert.That(SheetCount(), Is.EqualTo(1));
         }
 
-
+        [Test]
+        public void ZeroResistance_ShowsErrorAndSkipsSheet()
+        {
+            Find("CurrentRadio").AsRadioButton().IsChecked = true;
+            WaitForText("FirstLabel", "> VOLTAGE V (VOLTS):");
+            
+            Solve("12", "4");
+            WaitForText("StatusText", "ERR: R CANNOT BE 0 WHEN SOLVING FOR I");
+            Assert.That(ReadText("ResultText"), Is.Empty);
+            Assert.That(SheetCount(), Is.EqualTo(0));
+        }
         // fills in both boxes and presses SOLVE
         private void Solve(string first, string second)
         {

@@ -9,5 +9,6 @@
     <Project Path="02-double-dicer/sharpdicer/sharpdicer.csproj" />
     <Project Path="02-double-dicer/SharpDicer.Core/SharpDicer.Core.csproj" />
     <Project Path="02-double-dicer/SharpDicer.Wpf/SharpDicer.Wpf.csproj" />
+    <Project Path="02-double-dicer/SharpDicer.UiTests/SharpDicer.UiTests.csproj" />
   </Folder>
 </Solution>

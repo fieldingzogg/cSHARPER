@@ -14,8 +14,8 @@ merges into `main`.
 | Git, branches, PRs, renames, file moves | Claude | Does the work |
 | Merging into `main` | Fielding only | Never merges |
 
-**Exception:** Claude wrote the first few Ohm's law UI tests as examples. Those commits
-carry a `Co-authored-by` trailer. Everything after them is Fielding's.
+**Exception:** Claude wrote the first few Ohm's law UI tests as examples. Everything after
+those is Fielding's.
 
 ## Starting a new program
 

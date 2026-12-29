@@ -45,9 +45,26 @@ namespace SharpDicer.UiTests
 
         // ---------- tests: Fielding's go here ----------
 
+        [Test]
+        public void Startup_StatusText_SaysREADY()
+        {
+           Assert.That(ReadText("StatusText"), Is.EqualTo("READY"));
 
+        }
 
+        [Test]
+        public void Startup_ResultText_Is_Empty()
+        {
+            Assert.That(ReadText("ResultText"), Is.Empty);
 
+        }
+
+        [Test]
+        public void Startup_SheetList_IsEmpty()
+        {
+            Assert.That(SheetCount(), Is.EqualTo(0));
+
+        }
         // ---------- helpers: DO something ----------
 
         // fills in both boxes and presses DICE

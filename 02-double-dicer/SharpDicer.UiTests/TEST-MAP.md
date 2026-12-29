@@ -4,7 +4,7 @@ Everything the window does, and which test covers it. Tick a row when its test p
 
 | Done | # | Area | I do | The app should |
 |------|---|------|------|----------------|
-| [ ] | 1 | A. Startup | open it | say `READY`, with an empty result and an empty sheet |
+| [x] | 1 | A. Startup | open it | say `READY`, with an empty result and an empty sheet |
 | [ ] | 2 | B. Number types | dice `1` / `2` | say `NORMAL` |
 | [ ] | 3 | B. Number types | dice `0` / `5` | say `ZERO` |
 | [ ] | 4 | B. Number types | dice `1` / `0` | say `INFINITY` |

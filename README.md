@@ -62,4 +62,4 @@ The Ohm's law window has FlaUI tests. Run them from **Test → Test Explorer** i
 dotnet test .\01-ohms-law\OhmsLaw.UiTests
 ```
 
-They open and close real windows, so they need a signed-in, unlocked desktop. The double dicer has no automated tests yet.
+They open and close real windows, so they need a signed-in, unlocked desktop. The double dicer  FlaUI tests are in progress. 

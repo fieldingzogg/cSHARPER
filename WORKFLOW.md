@@ -41,8 +41,10 @@ features don't need one; the PR description is enough.
 
 - **Read the Actual value**, not just pass or fail. `Is.Empty` on a ListBox passed for any
   row count, because the ListBox text always reads back as empty.
-- **Prove it can fail.** Change the input or expected value on purpose, see it go red, then
-  put it back.
+- **Prove it can fail.** Break the app's behavior on purpose, such as commenting out one
+  branch of the code. Predict what it will fall through to, see the test go red with that
+  Actual value, then put the code back. Don't change the test's inputs or expected value to
+  make it fail; that tests nothing about the app.
 - **No `Thread.Sleep`.** Wait for the window or control to be ready.
 - **Name tests for what they check**, such as `Startup_ResultText_IsEmpty`.
 - **Dicer progress** lives in `TEST-MAP.md`. Tick a row when its test passes.
@@ -50,8 +52,9 @@ features don't need one; the PR description is enough.
 ## Commit messages
 
 Short and in the imperative, for example `Add startup test for empty sheet`. Add a
-`Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer only when
-Claude wrote code in that commit.
+`Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer when Claude
+wrote the content in that commit (code, docs, or text). Don't add it to a commit that holds
+only Fielding's code.
 
 ## Rules
 

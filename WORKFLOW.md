@@ -51,10 +51,9 @@ features don't need one; the PR description is enough.
 
 ## Commit messages
 
-Short and in the imperative, for example `Add startup test for empty sheet`. Add a
-`Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer when Claude
-wrote the content in that commit (code, docs, or text). Don't add it to a commit that holds
-only Fielding's code.
+Short and in the imperative, for example `Add startup test for empty sheet`. Every commit
+Claude makes gets the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`
+trailer, so the tooling stays visible in the history.
 
 ## Rules
 

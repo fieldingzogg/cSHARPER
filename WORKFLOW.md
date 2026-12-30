@@ -1,42 +1,65 @@
-# Workflow: AI writes, Fielding decides
+# Workflow: Fielding writes, Claude guides
 
-Every program in this repo is built the same way. Claude writes the code.
-Fielding owns every decision and is the only one who merges into `main`.
+Fielding writes every program and every test in this repo. Claude answers questions,
+gives hints, reviews, and handles git and file work. Fielding is the only one who
+merges into `main`.
 
-## The loop
+## Who does what
 
-| # | Step | Who | Where it lives |
-|---|------|-----|----------------|
-| 1 | **Spec**: what the program or feature should do | Fielding | GitHub issue (Spec template) |
-| 2 | **Change set**: numbered changes with IDs | Claude | Chat, and later the PR description |
-| 3 | **Decisions**: pick an option for each 🔀 item | Fielding | `DECISIONS.md` |
-| 4 | **Code**: one commit per change ID | Claude | Branch `cs-NNN-short-name` |
-| 5 | **Review**: read the diff, comment on lines, request changes | Fielding | Pull request |
-| 6 | **Test**: run the test steps in Visual Studio | Fielding | PR checklist |
-| 7 | **Merge** | Fielding only | `main` |
+| Work | Who writes it | Claude's part |
+|------|---------------|---------------|
+| Console app code | Fielding | Answers questions and explains errors. No code generation. |
+| WPF app code | Fielding | Same as console |
+| FlaUI tests | Fielding | Hints, review, and checking red before green |
+| Git, branches, PRs, renames, file moves | Claude | Does the work |
+| Merging into `main` | Fielding only | Never merges |
 
-## Change IDs
+**Exception:** Claude wrote the first few Ohm's law UI tests as examples. Everything after
+those is Fielding's.
 
-Each change set gets a number (`CS-001`, `CS-002`, ...), and each change in it gets an ID (`C1`, `C2`, ...).
+## Starting a new program
 
-- 🐛 **Fix**: a bug or tidy-up with one right answer. It needs Fielding's *approval*.
-- 🔀 **Decision**: there's more than one reasonable choice. Claude lists the options and a
-  recommendation, and Fielding *chooses*. The choice is recorded in `DECISIONS.md`.
-- ✨ **Feature**: new behavior that came from the spec. It needs approval.
+A new program starts with a spec issue (Spec template), written by Fielding. Small
+features don't need one; the PR description is enough.
+
+## Each session
+
+1. **Quiz first.** Claude asks questions on the last session's concepts before new build work.
+2. **Pick one small slice**, such as one test or one behavior.
+3. **Red first.** Write the test and run it. Confirm it fails for the right reason.
+4. **Green next.** Make it pass, then run the program's other tests.
+5. **Commit** with a short message that says what changed.
+
+## Branches and PRs
+
+- One branch per program or feature, named after it (for example `dicer-startup-tests`),
+  created from `main`.
+- Open a PR with the template. Fielding reviews, runs the tests in Visual Studio, and merges.
+- Claude sets up branches and PRs when asked.
+
+## Test habits
+
+- **Read the Actual value**, not just pass or fail. `Is.Empty` on a ListBox passed for any
+  row count, because the ListBox text always reads back as empty.
+- **Prove it can fail.** Break the app's behavior on purpose, such as commenting out one
+  branch of the code. Predict what it will fall through to, see the test go red with that
+  Actual value, then put the code back. Don't change the test's inputs or expected value to
+  make it fail; that tests nothing about the app.
+- **No `Thread.Sleep`.** Wait for the window or control to be ready.
+- **Name tests for what they check**, such as `Startup_ResultText_IsEmpty`.
+- **Dicer progress** lives in `TEST-MAP.md`. Tick a row when its test passes.
 
 ## Commit messages
 
-```
-CS-001 C4: divide-by-zero guard
-
-Decision C4 (a), "message, then end", decided by Fielding.
-```
-
-One change ID per commit means each commit can be reviewed, or reverted, on its own.
+Short and in the imperative, for example `Add startup test for empty sheet`. Every commit
+Claude makes gets the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`
+trailer, so the tooling stays visible in the history.
 
 ## Rules
 
 - Claude never merges into `main`. Only Fielding does.
-- Nothing 🔀 gets coded until Fielding has chosen.
-- If a review comment changes a decision, update `DECISIONS.md` in the same PR.
+- Claude doesn't write app or test code unless Fielding asks for an example. If it does, say so
+  and add the `Co-authored-by` trailer.
 - Keep each program in its own numbered folder with its own `.csproj`.
+- UI tests live beside the app they test (see CS-009 in `DECISIONS.md`).
+- `DECISIONS.md` is kept as history. New work doesn't use change IDs or new decision rows.

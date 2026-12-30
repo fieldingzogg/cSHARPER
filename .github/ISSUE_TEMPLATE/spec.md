@@ -1,6 +1,6 @@
 ---
 name: Spec
-about: Describe a new program or feature (written by Fielding)
+about: Describe a new program (written by Fielding)
 title: "Spec: "
 labels: spec
 ---

@@ -44,7 +44,7 @@ namespace SharpDicer.UiTests
 
 
         // ---------- tests: Fielding's go here ----------
-
+        // 1 start
         [Test]
         public void Startup_StatusText_SaysREADY()
         {
@@ -53,7 +53,7 @@ namespace SharpDicer.UiTests
         }
 
         [Test]
-        public void Startup_ResultText_Is_Empty()
+        public void Startup_ResultText_IsEmpty()
         {
             Assert.That(ReadText("ResultText"), Is.Empty);
 
@@ -63,8 +63,53 @@ namespace SharpDicer.UiTests
         public void Startup_SheetList_IsEmpty()
         {
             Assert.That(SheetCount(), Is.EqualTo(0));
-
         }
+        // 1 done 
+
+        // 2-6
+
+        [Test] 
+        public void Dice_ResultText_Should_Be_NORMAL()
+        {
+            Dice("1", "2");
+            WaitForText("ResultText", "> RESULT: 0.5 (NORMAL)");
+        }
+
+        [Test]
+        public void Dice_ResultText_Should_Be_ZERO()
+        {
+            Dice("0", "5");
+            WaitForText("ResultText", "> RESULT: 0 (ZERO)");
+        }   
+
+        [Test]
+        public void Dice_ResultText_Should_Be_INFINITY()
+        {
+            Dice("1", "0");
+            WaitForText("ResultText", "> RESULT: ∞ (INFINITY)");
+        }
+
+        [Test]
+        public void Dice_ResultText_Should_Be_NAN()
+        {
+            Dice("0", "0");
+            WaitForText("ResultText", "> RESULT: NaN (NAN)");
+        }
+        
+        [Test]
+        public void Dice_ResultText_Should_Be_SUBNORMAL()
+        {
+            Dice("5e-324", "1");
+            WaitForText("ResultText", "> RESULT: 5E-324 (SUBNORMAL)");
+        }
+
+
+
+
+
+
+
+
         // ---------- helpers: DO something ----------
 
         // fills in both boxes and presses DICE

@@ -5,11 +5,11 @@ Everything the window does, and which test covers it. Tick a row when its test p
 | Done | # | Area | I do | The app should |
 |------|---|------|------|----------------|
 | [x] | 1 | A. Startup | open it | say `READY`, with an empty result and an empty sheet |
-| [ ] | 2 | B. Number types | dice `1` / `2` | say `NORMAL` |
-| [ ] | 3 | B. Number types | dice `0` / `5` | say `ZERO` |
-| [ ] | 4 | B. Number types | dice `1` / `0` | say `INFINITY` |
-| [ ] | 5 | B. Number types | dice `0` / `0` | say `NAN` |
-| [ ] | 6 | B. Number types | dice `5e-324` / `1` | say `SUBNORMAL` |
+| [x] | 2 | B. Number types | dice `1` / `2` | say `NORMAL` |
+| [x] | 3 | B. Number types | dice `0` / `5` | say `ZERO` |
+| [x] | 4 | B. Number types | dice `1` / `0` | say `INFINITY` |
+| [x] | 5 | B. Number types | dice `0` / `0` | say `NAN` |
+| [x] | 6 | B. Number types | dice `5e-324` / `1` | say `SUBNORMAL` |
 | [ ] | 7 | C. Bad input | dice `abc` / `2` | say the numerator is not a number |
 | [ ] | 8 | C. Bad input | dice `1` / `abc` | say the denominator is not a number |
 | [ ] | 9 | C. Bad input | dice a good one, then a bad one | clear the old result and keep 1 sheet row |

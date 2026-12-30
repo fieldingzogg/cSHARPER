@@ -43,6 +43,7 @@ Fill in the two boxes, then press the button (SOLVE or DICE) or Enter. In Ohm's 
 02-double-dicer/
 ├── SharpDicer.ConsoleApp/  console front end
 ├── SharpDicer.Core/        engine library: DoubleDicer, DicedDouble, DoubleType
+├── SharpDicer.UiTests/     FlaUI + NUnit tests that drive the real window; behaviors listed in TEST-MAP.md
 └── SharpDicer.Wpf/         WPF front end, same terminal theme
 ```
 
@@ -62,4 +63,12 @@ The Ohm's law window has FlaUI tests. Run them from **Test → Test Explorer** i
 dotnet test .\01-ohms-law\OhmsLaw.UiTests
 ```
 
-They open and close real windows, so they need a signed-in, unlocked desktop. The double dicer  FlaUI tests are in progress. 
+They open and close real windows, so they need a signed-in, unlocked desktop.
+
+The double dicer has FlaUI tests in `02-double-dicer\SharpDicer.UiTests`. Run them from Test Explorer, or with:
+
+```powershell
+dotnet test .\02-double-dicer\SharpDicer.UiTests
+```
+
+Each behavior has a row in [TEST-MAP.md](02-double-dicer/SharpDicer.UiTests/TEST-MAP.md). A row is ticked once its test has passed and been seen failing when its behavior was broken. Rows still unticked are not yet covered.
